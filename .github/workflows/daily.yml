@@ -1,10 +1,12 @@
 name: Daily calendar sticker
 
 on:
-  schedule:
-    # 04:30 UTC = 08:00 Tehran (UTC+3:30)
-    - cron: "30 4 * * *"
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Send even if today is in skip_dates"
+        type: boolean
+        default: false
 
 jobs:
   post:
@@ -26,5 +28,5 @@ jobs:
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           CHANNEL: "@autopourmand"
-          FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+          FORCE: ${{ inputs.force && '1' || '0' }}
         run: python generate.py
